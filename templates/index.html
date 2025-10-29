@@ -1,0 +1,15 @@
+<!doctype html>
+<title>Secure Voting (ECC demo)</title>
+<h1>Secure Online Voting System - ECC (Demo)</h1>
+<p><a href="{{ url_for('register') }}">Register (Get private key)</a></p>
+<p><a href="{{ url_for('vote') }}">Cast Vote</a></p>
+<p><a href="{{ url_for('admin') }}">Admin: Tally</a></p>
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <ul>
+    {% for m in messages %}
+      <li>{{ m }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}

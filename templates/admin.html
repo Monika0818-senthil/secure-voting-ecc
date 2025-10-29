@@ -1,0 +1,18 @@
+<!doctype html>
+<title>Admin Tally</title>
+<h1>Admin - Tally</h1>
+<h2>Results</h2>
+<ul>
+{% for candidate, count in tally %}
+  <li>{{ candidate }} : {{ count }}</li>
+{% else %}
+  <li>No votes yet.</li>
+{% endfor %}
+</ul>
+<h2>Voters</h2>
+<ul>
+{% for voter, voted in voters %}
+  <li>{{ voter }} - {% if voted %}Voted{% else %}Not voted{% endif %}</li>
+{% endfor %}
+</ul>
+<p><a href="{{ url_for('index') }}">Home</a></p>

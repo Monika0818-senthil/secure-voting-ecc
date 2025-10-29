@@ -1,0 +1,32 @@
+<!doctype html>
+<title>Cast Vote</title>
+<h1>Cast Vote</h1>
+<p>Flow (demo):</p>
+<ol>
+  <li>Register to get your private key PEM file.</li>
+  <li>Use the private key to sign the message (voter_id|candidate) and paste the base64 signature below.</li>
+</ol>
+<form method=post>
+  Voter ID: <input name=voter_id required><br>
+  Candidate:
+  <select name=candidate>
+    <option>Candidate A</option>
+    <option>Candidate B</option>
+    <option>Candidate C</option>
+  </select><br>
+  Signature (base64):<br>
+  <textarea name=signature rows=6 cols=60 required></textarea><br>
+  <button type=submit>Submit Vote</button>
+</form>
+<p><a href="{{ url_for('index') }}">Home</a></p>
+<hr>
+<h3>Helper (local) Python snippet to sign votes</h3>
+<pre>
+from ecdsa import SigningKey, SECP256k1
+import base64
+pem = open('alice_private_key.pem').read()
+sk = SigningKey.from_pem(pem.encode('utf-8'))
+msg = ('alice' + '|' + 'Candidate A').encode('utf-8')
+sig = base64.b64encode(sk.sign(msg)).decode('utf-8')
+print(sig)
+</pre>
